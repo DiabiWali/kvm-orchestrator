@@ -1,0 +1,37 @@
+project:
+  name: kvm-orchestrator
+  description: Mini orchestrateur KVM pour TP final
+  host: aws-ec2-kvm
+  environment: lab
+
+limits:
+  min_web_instances: 2
+  max_web_instances: 4
+
+networks:
+  front:
+    name: tp-front
+    bridge: virbr10
+    cidr: 10.10.10.0/24
+    gateway: 10.10.10.1
+  app:
+    name: tp-app
+    bridge: virbr20
+    cidr: 10.10.20.0/24
+    gateway: 10.10.20.1
+  storage:
+    name: tp-storage
+    bridge: virbr30
+    cidr: 10.10.30.0/24
+    gateway: 10.10.30.1
+  replication:
+    name: tp-replication
+    bridge: virbr40
+    cidr: 10.10.40.0/24
+    gateway: 10.10.40.1
+
+storage:
+  local_pool: tp-local
+  remote_pool: tp-remote
+  backup_pool: tp-backups
+  iso_pool: tp-iso

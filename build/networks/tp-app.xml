@@ -1,0 +1,9 @@
+<network>
+  <name>tp-app</name>
+  <bridge name='virbr20' stp='on' delay='0'/>
+  <ip address='10.10.20.1' netmask='255.255.255.0'>
+    <dhcp>
+      <range start='10.10.20.100' end='10.10.20.250'/>
+    </dhcp>
+  </ip>
+</network>

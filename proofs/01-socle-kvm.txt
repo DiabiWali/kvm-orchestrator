@@ -1,0 +1,68 @@
+===== DATE =====
+Mon Jun  8 11:36:05 UTC 2026
+
+===== HOSTNAME =====
+ip-172-31-44-23
+
+===== GROUPS =====
+ubuntu adm cdrom sudo dip lxd libvirt kvm
+
+===== KVM CHECK =====
+4
+crw-rw---- 1 root kvm 10, 232 Jun  8 11:23 /dev/kvm
+
+===== VIRSH =====
+/usr/bin/virsh
+ Id   Name   State
+--------------------
+
+
+===== NETWORKS =====
+ Name             State    Autostart   Persistent
+---------------------------------------------------
+ default          active   yes         yes
+ tp-app           active   yes         yes
+ tp-front         active   yes         yes
+ tp-replication   active   yes         yes
+ tp-storage       active   yes         yes
+
+
+===== STORAGE POOLS =====
+ Name         State    Autostart
+----------------------------------
+ tp-backups   active   yes
+ tp-iso       active   yes
+ tp-local     active   yes
+ tp-remote    active   yes
+
+
+===== VIRT HOST VALIDATE =====
+  QEMU: Checking for hardware virtualization                                 : PASS
+  QEMU: Checking if device /dev/kvm exists                                   : PASS
+  QEMU: Checking if device /dev/kvm is accessible                            : PASS
+  QEMU: Checking if device /dev/cpu/0/msr exists                             : PASS
+  QEMU: Checking if device /dev/vhost-net exists                             : PASS
+  QEMU: Checking if device /dev/net/tun exists                               : PASS
+  QEMU: Checking for cgroup 'cpu' controller support                         : PASS
+  QEMU: Checking for cgroup 'cpuacct' controller support                     : PASS
+  QEMU: Checking for cgroup 'cpuset' controller support                      : PASS
+  QEMU: Checking for cgroup 'memory' controller support                      : PASS
+  QEMU: Checking for cgroup 'devices' controller support                     : WARN (Enable 'devices' in kernel Kconfig file or mount/enable cgroup controller in your system)
+  QEMU: Checking for cgroup 'blkio' controller support                       : PASS
+  QEMU: Checking for device assignment IOMMU support                         : WARN (No ACPI DMAR table found, IOMMU either disabled in BIOS or not supported by this hardware platform)
+  QEMU: Checking for secure guest support                                    : WARN (Unknown if this platform has Secure Guest support)
+   LXC: Checking for Linux >= 2.6.26                                         : PASS
+   LXC: Checking for namespace ipc                                           : PASS
+   LXC: Checking for namespace mnt                                           : PASS
+   LXC: Checking for namespace pid                                           : PASS
+   LXC: Checking for namespace uts                                           : PASS
+   LXC: Checking for namespace net                                           : PASS
+   LXC: Checking for namespace user                                          : PASS
+   LXC: Checking for cgroup 'cpu' controller support                         : PASS
+   LXC: Checking for cgroup 'cpuacct' controller support                     : PASS
+   LXC: Checking for cgroup 'cpuset' controller support                      : PASS
+   LXC: Checking for cgroup 'memory' controller support                      : PASS
+   LXC: Checking for cgroup 'devices' controller support                     : FAIL (Enable 'devices' in kernel Kconfig file or mount/enable cgroup controller in your system)
+   LXC: Checking for cgroup 'freezer' controller support                     : FAIL (Enable 'freezer' in kernel Kconfig file or mount/enable cgroup controller in your system)
+   LXC: Checking for cgroup 'blkio' controller support                       : PASS
+   LXC: Checking if device /sys/fs/fuse/connections exists                   : PASS

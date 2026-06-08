@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+*.log
+*.tar.gz
+*.zip
+*.pem
+id_rsa
+id_rsa.pub
+*.qcow2
+*.img
+*.iso
+.DS_Store

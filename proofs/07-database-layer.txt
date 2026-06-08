@@ -1,0 +1,60 @@
+==============================================
+ DÉPLOIEMENT COUCHE BASE DE DONNÉES
+ Primary / Replica / Réseau de réplication
+==============================================
+
+==== Déploiement db-primary ====
+Rôle            : primary
+IP app          : 10.10.20.111
+IP stockage     : 10.10.30.111
+IP réplication  : 10.10.40.111
+Pair logique    : db-replica
+Formatting '/var/lib/libvirt/images/tp-kvm/local/db-primary.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=8589934592 backing_file=/var/lib/libvirt/images/tp-kvm/local/kvm-template.qcow2 backing_fmt=qcow2 lazy_refcounts=off refcount_bits=16
+Formatting '/var/lib/libvirt/images/tp-kvm/remote/db-primary-data.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=2147483648 lazy_refcounts=off refcount_bits=16
+
+Starting install...
+Creating domain...                                          |    0 B  00:00     
+Domain creation completed.
+db-primary créé.
+
+==== Déploiement db-replica ====
+Rôle            : replica
+IP app          : 10.10.20.112
+IP stockage     : 10.10.30.112
+IP réplication  : 10.10.40.112
+Pair logique    : db-primary
+Formatting '/var/lib/libvirt/images/tp-kvm/local/db-replica.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=8589934592 backing_file=/var/lib/libvirt/images/tp-kvm/local/kvm-template.qcow2 backing_fmt=qcow2 lazy_refcounts=off refcount_bits=16
+Formatting '/var/lib/libvirt/images/tp-kvm/remote/db-replica-data.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=2147483648 lazy_refcounts=off refcount_bits=16
+
+Starting install...
+Creating domain...                                          |    0 B  00:00     
+Domain creation completed.
+db-replica créé.
+
+==== Contrôle réseau ====
+Attente réseau pour db-primary app (10.10.20.111)...
+db-primary app joignable : 10.10.20.111
+Attente réseau pour db-replica app (10.10.20.112)...
+db-replica app joignable : 10.10.20.112
+Attente réseau pour db-primary replication (10.10.40.111)...
+db-primary replication joignable : 10.10.40.111
+Attente réseau pour db-replica replication (10.10.40.112)...
+db-replica replication joignable : 10.10.40.112
+
+==== État logique de réplication ====
+Base principale : db-primary  (10.10.40.111)
+Base répliquée  : db-replica  (10.10.40.112)
+Réseau dédié    : tp-replication
+Statut logique  : logical-ready
+
+==== VM ====
+ Id   Name           State
+-------------------------------
+ 6    web-02         running
+ 8    web-01         running
+ 12   db-primary     running
+ 13   db-replica     running
+ -    kvm-template   shut off
+
+
+Couche base déployée.

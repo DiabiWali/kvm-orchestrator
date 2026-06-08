@@ -1,0 +1,64 @@
+===== AVANT SNAPSHOT =====
+Mon Jun  8 11:47:23 UTC 2026
+ Id   Name           State
+-------------------------------
+ 4    web-01         running
+ 6    web-02         running
+ -    kvm-template   shut off
+
+web-01
+
+===== CRÉATION SNAPSHOT =====
+==== Création snapshot ====
+VM       : web-01
+Snapshot : snap-before-maintenance
+Rappel   : un snapshot n'est pas une sauvegarde.
+Arrêt propre de web-01 avant snapshot...
+Domain 'web-01' is being shutdown
+
+Domain snapshot snap-before-maintenance created
+Snapshot créé.
+
+===== LISTE SNAPSHOTS =====
+==== Snapshots de web-01 ====
+ Name                      Creation Time               State
+----------------------------------------------------------------
+ snap-before-maintenance   2026-06-08 11:47:26 +0000   shutoff
+
+
+Rappel : un snapshot n'est pas une sauvegarde.
+
+===== RESTAURATION SNAPSHOT =====
+==== Restauration snapshot ====
+VM       : web-01
+Snapshot : snap-before-maintenance
+Domain 'web-01' is being shutdown
+
+Domain snapshot snap-before-maintenance reverted
+
+Snapshot restauré et VM redémarrée.
+
+===== TEST APRÈS RESTAURATION =====
+ Id   Name           State
+-------------------------------
+ 6    web-02         running
+ 8    web-01         running
+ -    kvm-template   shut off
+
+web-01
+
+===== SUPPRESSION SNAPSHOT =====
+==== Suppression snapshot ====
+VM       : web-01
+Snapshot : snap-before-maintenance
+Domain snapshot snap-before-maintenance deleted
+
+Snapshot supprimé.
+
+===== LISTE FINALE SNAPSHOTS =====
+==== Snapshots de web-01 ====
+ Name   Creation Time   State
+-------------------------------
+
+
+Rappel : un snapshot n'est pas une sauvegarde.

@@ -1,0 +1,38 @@
+===== DATE =====
+Mon Jun  8 11:44:03 UTC 2026
+
+===== VM WEB =====
+ Id   Name           State
+-------------------------------
+ 4    web-01         running
+ 5    web-02         running
+ -    kvm-template   shut off
+
+
+===== TEST WEB-01 =====
+    <title>web-01</title>
+    <h1>web-01</h1>
+    <p>Serveur web déployé automatiquement par le mini orchestrateur KVM.</p>
+
+===== TEST WEB-02 =====
+    <title>web-02</title>
+    <h1>web-02</h1>
+    <p>Serveur web déployé automatiquement par le mini orchestrateur KVM.</p>
+
+===== CONFIG HAPROXY =====
+Configuration file is valid
+
+===== SERVICE HAPROXY =====
+active
+
+===== TEST LOAD BALANCER =====
+Requête 1 -> web-01
+Requête 2 -> web-02
+Requête 3 -> web-01
+Requête 4 -> web-02
+Requête 5 -> web-01
+Requête 6 -> web-02
+
+===== BACKENDS HAPROXY =====
+kvm_web_backends,web-01,0,0,0,1,,6,480,2808,,0,,0,0,0,0,UP,1,1,0,0,0,6,0,,1,3,1,,6,,2,3,,3,L7OK,200,0,0,6,0,0,0,0,,,,6,0,0,,,,,0,,,0,0,0,0,,,,Layer7 check passed,,2,3,4,,,,10.10.10.101:80,,http,,,,,,,,0,6,0,,,1,,0,0,0,0,0,1,0,0,1,1,,,,0,,,,,,,,,,-,0,0,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+kvm_web_backends,web-02,0,0,0,1,,6,480,2808,,0,,0,0,0,0,UP,1,1,0,0,0,6,0,,1,3,2,,6,,2,3,,3,L7OK,200,0,0,6,0,0,0,0,,,,6,0,0,,,,,0,,,0,0,0,0,,,,Layer7 check passed,,2,3,4,,,,10.10.10.102:80,,http,,,,,,,,0,6,0,,,1,,0,0,0,0,0,1,0,0,1,1,,,,0,,,,,,,,,,-,0,0,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,

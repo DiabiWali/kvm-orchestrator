@@ -1,0 +1,47 @@
+==============================================
+ SCALABILITÉ HORIZONTALE WEB
+ Objectif demandé : 3 serveur(s) web
+ Bornes : min=2 / max=4
+==============================================
+web-01 existe déjà et tourne.
+web-02 existe déjà et tourne.
+
+==== Scale out : création de web-03 ====
+IP frontale    : 10.10.10.103
+IP applicative : 10.10.20.103
+Formatting '/var/lib/libvirt/images/tp-kvm/local/web-03.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=8589934592 backing_file=/var/lib/libvirt/images/tp-kvm/local/kvm-template.qcow2 backing_fmt=qcow2 lazy_refcounts=off refcount_bits=16
+
+Starting install...
+Creating domain...                                          |    0 B  00:00     
+Domain creation completed.
+web-03 créée.
+
+==== Contrôle santé des backends attendus ====
+Attente HTTP pour web-01 (10.10.10.101)...
+web-01 opérationnelle.
+Attente HTTP pour web-03 (10.10.10.103)...
+web-03 opérationnelle.
+
+==== Mise à jour HAProxy avec 3 backend(s) ====
+Configuration file is valid
+
+==== État final VM ====
+ Id   Name           State
+-------------------------------
+ 6    web-02         running
+ 8    web-01         running
+ 11   web-03         running
+ -    kvm-template   shut off
+
+
+==== Test load balancer ====
+Requête 1 -> web-01
+Requête 2 -> web-02
+Requête 3 -> web-03
+Requête 4 -> web-01
+Requête 5 -> web-02
+Requête 6 -> web-03
+Requête 7 -> web-01
+Requête 8 -> web-02
+
+Scalabilité terminée : 3 serveur(s) web actif(s).

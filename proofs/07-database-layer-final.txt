@@ -1,0 +1,211 @@
+===== DATE =====
+Mon Jun  8 12:01:21 UTC 2026
+
+===== VM =====
+ Id   Name           State
+-------------------------------
+ 6    web-02         running
+ 8    web-01         running
+ 12   db-primary     running
+ 13   db-replica     running
+ -    kvm-template   shut off
+
+
+===== DB NETWORK TESTS =====
+PING 10.10.20.111 (10.10.20.111) 56(84) bytes of data.
+64 bytes from 10.10.20.111: icmp_seq=1 ttl=64 time=0.200 ms
+64 bytes from 10.10.20.111: icmp_seq=2 ttl=64 time=0.245 ms
+
+--- 10.10.20.111 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1026ms
+rtt min/avg/max/mdev = 0.200/0.222/0.245/0.022 ms
+PING 10.10.20.112 (10.10.20.112) 56(84) bytes of data.
+64 bytes from 10.10.20.112: icmp_seq=1 ttl=64 time=0.164 ms
+64 bytes from 10.10.20.112: icmp_seq=2 ttl=64 time=0.241 ms
+
+--- 10.10.20.112 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1022ms
+rtt min/avg/max/mdev = 0.164/0.202/0.241/0.038 ms
+PING 10.10.40.111 (10.10.40.111) 56(84) bytes of data.
+64 bytes from 10.10.40.111: icmp_seq=1 ttl=64 time=0.185 ms
+64 bytes from 10.10.40.111: icmp_seq=2 ttl=64 time=0.283 ms
+
+--- 10.10.40.111 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1022ms
+rtt min/avg/max/mdev = 0.185/0.234/0.283/0.049 ms
+PING 10.10.40.112 (10.10.40.112) 56(84) bytes of data.
+64 bytes from 10.10.40.112: icmp_seq=1 ttl=64 time=0.207 ms
+64 bytes from 10.10.40.112: icmp_seq=2 ttl=64 time=0.230 ms
+
+--- 10.10.40.112 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1022ms
+rtt min/avg/max/mdev = 0.207/0.218/0.230/0.011 ms
+
+===== DB PRIMARY INTERFACES =====
+ Interface   Type      Source           Model    MAC
+--------------------------------------------------------------------
+ vnet21      network   tp-app           virtio   52:54:00:21:00:11
+ vnet22      network   tp-storage       virtio   52:54:00:31:00:11
+ vnet23      network   tp-replication   virtio   52:54:00:41:00:11
+
+
+===== DB REPLICA INTERFACES =====
+ Interface   Type      Source           Model    MAC
+--------------------------------------------------------------------
+ vnet24      network   tp-app           virtio   52:54:00:21:00:12
+ vnet25      network   tp-storage       virtio   52:54:00:31:00:12
+ vnet26      network   tp-replication   virtio   52:54:00:41:00:12
+
+
+===== DB DISKS =====
+ Target   Source
+-----------------------------------------------------------------------
+ vda      /var/lib/libvirt/images/tp-kvm/local/db-primary.qcow2
+ vdb      /var/lib/libvirt/images/tp-kvm/remote/db-primary-data.qcow2
+ sda      /var/lib/libvirt/images/tp-kvm/iso/db-primary-seed.iso
+
+ Target   Source
+-----------------------------------------------------------------------
+ vda      /var/lib/libvirt/images/tp-kvm/local/db-replica.qcow2
+ vdb      /var/lib/libvirt/images/tp-kvm/remote/db-replica-data.qcow2
+ sda      /var/lib/libvirt/images/tp-kvm/iso/db-replica-seed.iso
+
+
+===== DATA DISK INFO =====
+image: /var/lib/libvirt/images/tp-kvm/remote/db-primary-data.qcow2
+file format: qcow2
+virtual size: 2 GiB (2147483648 bytes)
+disk size: 2.26 MiB
+cluster_size: 65536
+Format specific information:
+    compat: 1.1
+    compression type: zlib
+    lazy refcounts: false
+    refcount bits: 16
+    corrupt: false
+    extended l2: false
+Child node '/file':
+    filename: /var/lib/libvirt/images/tp-kvm/remote/db-primary-data.qcow2
+    protocol type: file
+    file length: 2.31 MiB (2424832 bytes)
+    disk size: 2.26 MiB
+image: /var/lib/libvirt/images/tp-kvm/remote/db-replica-data.qcow2
+file format: qcow2
+virtual size: 2 GiB (2147483648 bytes)
+disk size: 2.26 MiB
+cluster_size: 65536
+Format specific information:
+    compat: 1.1
+    compression type: zlib
+    lazy refcounts: false
+    refcount bits: 16
+    corrupt: false
+    extended l2: false
+Child node '/file':
+    filename: /var/lib/libvirt/images/tp-kvm/remote/db-replica-data.qcow2
+    protocol type: file
+    file length: 2.31 MiB (2424832 bytes)
+    disk size: 2.26 MiB
+
+===== LOGICAL REPLICATION STATE =====
+Base principale : db-primary
+Base répliquée  : db-replica
+Réseau dédié    : tp-replication
+Statut logique  : logical-ready
+
+===== INVENTORY =====
+{
+  "platform": {
+    "status": "scaled-2-web",
+    "template_created": true,
+    "expected_web_instances": 2
+  },
+  "vms": {
+    "kvm-template": {
+      "role": "template",
+      "state": "shutoff",
+      "disk": "/var/lib/libvirt/images/tp-kvm/local/kvm-template.qcow2",
+      "networks": [
+        "tp-front"
+      ]
+    },
+    "web-01": {
+      "role": "web",
+      "state": "running",
+      "front_ip": "10.10.10.101",
+      "app_ip": "10.10.20.101",
+      "disk": "/var/lib/libvirt/images/tp-kvm/local/web-01.qcow2",
+      "networks": [
+        "tp-front",
+        "tp-app"
+      ]
+    },
+    "web-02": {
+      "role": "web",
+      "state": "running",
+      "front_ip": "10.10.10.102",
+      "app_ip": "10.10.20.102",
+      "disk": "/var/lib/libvirt/images/tp-kvm/local/web-02.qcow2",
+      "networks": [
+        "tp-front",
+        "tp-app"
+      ]
+    },
+    "db-primary": {
+      "role": "database-primary",
+      "state": "running",
+      "app_ip": "10.10.20.111",
+      "storage_ip": "10.10.30.111",
+      "replication_ip": "10.10.40.111",
+      "root_disk": "/var/lib/libvirt/images/tp-kvm/local/db-primary.qcow2",
+      "data_disk": "/var/lib/libvirt/images/tp-kvm/remote/db-primary-data.qcow2",
+      "networks": [
+        "tp-app",
+        "tp-storage",
+        "tp-replication"
+      ]
+    },
+    "db-replica": {
+      "role": "database-replica",
+      "state": "running",
+      "app_ip": "10.10.20.112",
+      "storage_ip": "10.10.30.112",
+      "replication_ip": "10.10.40.112",
+      "root_disk": "/var/lib/libvirt/images/tp-kvm/local/db-replica.qcow2",
+      "data_disk": "/var/lib/libvirt/images/tp-kvm/remote/db-replica-data.qcow2",
+      "networks": [
+        "tp-app",
+        "tp-storage",
+        "tp-replication"
+      ]
+    }
+  },
+  "load_balancer": {
+    "mode": "haproxy-on-host",
+    "entrypoint": "http://127.0.0.1:8080",
+    "stats": "http://127.0.0.1:8404/haproxy?stats",
+    "algorithm": "roundrobin",
+    "backends": [
+      {
+        "name": "web-01",
+        "ip": "10.10.10.101",
+        "port": 80,
+        "status": "active"
+      },
+      {
+        "name": "web-02",
+        "ip": "10.10.10.102",
+        "port": 80,
+        "status": "active"
+      }
+    ]
+  },
+  "database": {
+    "primary": "db-primary",
+    "replica": "db-replica",
+    "replication_network": "tp-replication",
+    "replication_status": "logical-ready",
+    "primary_replication_ip": "10.10.40.111",
+    "replica_replication_ip": "10.10.40.112"
+  }
+}

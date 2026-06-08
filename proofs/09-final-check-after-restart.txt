@@ -1,0 +1,153 @@
+===== DATE =====
+Mon Jun  8 12:20:51 UTC 2026
+
+===== VM =====
+ Id   Name           State
+-------------------------------
+ -    db-primary     shut off
+ -    db-replica     shut off
+ -    kvm-template   shut off
+ -    web-01         shut off
+ -    web-02         shut off
+
+
+===== NETWORKS =====
+ Name             State    Autostart   Persistent
+---------------------------------------------------
+ default          active   yes         yes
+ tp-app           active   yes         yes
+ tp-front         active   yes         yes
+ tp-replication   active   yes         yes
+ tp-storage       active   yes         yes
+
+
+===== STORAGE =====
+ Name         State    Autostart
+----------------------------------
+ tp-backups   active   yes
+ tp-iso       active   yes
+ tp-local     active   yes
+ tp-remote    active   yes
+
+
+===== HAPROXY =====
+active
+
+===== LOAD BALANCER TEST =====
+LB 1 -> 503 Service Unavailable
+LB 2 -> 503 Service Unavailable
+LB 3 -> 503 Service Unavailable
+LB 4 -> 503 Service Unavailable
+LB 5 -> 503 Service Unavailable
+LB 6 -> 503 Service Unavailable
+
+===== DATABASE =====
+ Interface   Type      Source           Model    MAC
+--------------------------------------------------------------------
+ -           network   tp-app           virtio   52:54:00:21:00:11
+ -           network   tp-storage       virtio   52:54:00:31:00:11
+ -           network   tp-replication   virtio   52:54:00:41:00:11
+
+ Interface   Type      Source           Model    MAC
+--------------------------------------------------------------------
+ -           network   tp-app           virtio   52:54:00:21:00:12
+ -           network   tp-storage       virtio   52:54:00:31:00:12
+ -           network   tp-replication   virtio   52:54:00:41:00:12
+
+
+===== INVENTORY =====
+{
+  "platform": {
+    "status": "nominal",
+    "template_created": true,
+    "expected_web_instances": 2
+  },
+  "vms": {
+    "kvm-template": {
+      "role": "template",
+      "state": "shutoff",
+      "disk": "/var/lib/libvirt/images/tp-kvm/local/kvm-template.qcow2",
+      "networks": [
+        "tp-front"
+      ]
+    },
+    "web-01": {
+      "role": "web",
+      "state": "running",
+      "front_ip": "10.10.10.101",
+      "app_ip": "10.10.20.101",
+      "disk": "/var/lib/libvirt/images/tp-kvm/local/web-01.qcow2",
+      "networks": [
+        "tp-front",
+        "tp-app"
+      ]
+    },
+    "web-02": {
+      "role": "web",
+      "state": "running",
+      "front_ip": "10.10.10.102",
+      "app_ip": "10.10.20.102",
+      "disk": "/var/lib/libvirt/images/tp-kvm/local/web-02.qcow2",
+      "networks": [
+        "tp-front",
+        "tp-app"
+      ]
+    },
+    "db-primary": {
+      "role": "database-primary",
+      "state": "running",
+      "app_ip": "10.10.20.111",
+      "storage_ip": "10.10.30.111",
+      "replication_ip": "10.10.40.111",
+      "root_disk": "/var/lib/libvirt/images/tp-kvm/local/db-primary.qcow2",
+      "data_disk": "/var/lib/libvirt/images/tp-kvm/remote/db-primary-data.qcow2",
+      "networks": [
+        "tp-app",
+        "tp-storage",
+        "tp-replication"
+      ]
+    },
+    "db-replica": {
+      "role": "database-replica",
+      "state": "running",
+      "app_ip": "10.10.20.112",
+      "storage_ip": "10.10.30.112",
+      "replication_ip": "10.10.40.112",
+      "root_disk": "/var/lib/libvirt/images/tp-kvm/local/db-replica.qcow2",
+      "data_disk": "/var/lib/libvirt/images/tp-kvm/remote/db-replica-data.qcow2",
+      "networks": [
+        "tp-app",
+        "tp-storage",
+        "tp-replication"
+      ]
+    }
+  },
+  "load_balancer": {
+    "mode": "haproxy-on-host",
+    "entrypoint": "http://127.0.0.1:8080",
+    "stats": "http://127.0.0.1:8404/haproxy?stats",
+    "algorithm": "roundrobin",
+    "backends": [
+      {
+        "name": "web-01",
+        "ip": "10.10.10.101",
+        "port": 80,
+        "status": "active"
+      },
+      {
+        "name": "web-02",
+        "ip": "10.10.10.102",
+        "port": 80,
+        "status": "active"
+      }
+    ]
+  },
+  "database": {
+    "primary": "db-primary",
+    "replica": "db-replica",
+    "replication_network": "tp-replication",
+    "replication_status": "logical-ready",
+    "primary_replication_ip": "10.10.40.111",
+    "replica_replication_ip": "10.10.40.112"
+  }
+}

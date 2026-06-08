@@ -1,0 +1,65 @@
+===== DATE =====
+Mon Jun  8 11:39:57 UTC 2026
+
+===== VM LIST =====
+ Id   Name           State
+-------------------------------
+ 2    web-01         running
+ 3    web-02         running
+ -    kvm-template   shut off
+
+
+===== TEMPLATE DISK =====
+image: /var/lib/libvirt/images/tp-kvm/local/kvm-template.qcow2
+file format: qcow2
+virtual size: 8 GiB (8589934592 bytes)
+disk size: 1.25 GiB
+cluster_size: 65536
+Format specific information:
+    compat: 1.1
+    compression type: zlib
+    lazy refcounts: false
+    refcount bits: 16
+    corrupt: false
+    extended l2: false
+Child node '/file':
+    filename: /var/lib/libvirt/images/tp-kvm/local/kvm-template.qcow2
+    protocol type: file
+    file length: 1.25 GiB (1343619072 bytes)
+    disk size: 1.25 GiB
+
+===== WEB-01 DISK =====
+
+===== WEB-02 DISK =====
+
+===== WEB-01 NETWORK =====
+ Interface   Type      Source     Model    MAC
+--------------------------------------------------------------
+ vnet1       network   tp-front   virtio   52:54:00:11:f0:b4
+ vnet2       network   tp-app     virtio   52:54:00:6d:24:e5
+
+ Name       MAC address          Protocol     Address
+-------------------------------------------------------------------------------
+ vnet1      52:54:00:11:f0:b4    ipv4         10.10.10.201/24
+
+
+===== WEB-02 NETWORK =====
+ Interface   Type      Source     Model    MAC
+--------------------------------------------------------------
+ vnet3       network   tp-front   virtio   52:54:00:b0:c5:3f
+ vnet4       network   tp-app     virtio   52:54:00:f7:21:3a
+
+ Name       MAC address          Protocol     Address
+-------------------------------------------------------------------------------
+
+
+===== DHCP FRONT =====
+ Expiry Time           MAC address         Protocol   IP address        Hostname   Client ID or DUID
+---------------------------------------------------------------------------------------------------------------------------------------------
+ 2026-06-08 12:39:29   52:54:00:11:f0:b4   ipv4       10.10.10.201/24   web-01     ff:56:50:4d:98:00:02:00:00:ab:11:cf:1d:8f:a9:77:31:3f:d0
+
+
+===== DHCP APP =====
+ Expiry Time   MAC address   Protocol   IP address   Hostname   Client ID or DUID
+-----------------------------------------------------------------------------------
+

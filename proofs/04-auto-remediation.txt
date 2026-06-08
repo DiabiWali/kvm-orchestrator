@@ -1,0 +1,93 @@
+===== AVANT PANNE =====
+Mon Jun  8 11:45:40 UTC 2026
+ Id   Name           State
+-------------------------------
+ 4    web-01         running
+ 5    web-02         running
+ -    kvm-template   shut off
+
+
+Test LB avant panne :
+Requête 1 -> web-01
+Requête 2 -> web-02
+Requête 3 -> web-01
+Requête 4 -> web-02
+
+===== SIMULATION PANNE : suppression complète de web-02 =====
+Domain 'web-02' destroyed
+
+Domain 'web-02' has been undefined
+
+
+État après panne :
+ Id   Name           State
+-------------------------------
+ 4    web-01         running
+ -    kvm-template   shut off
+
+
+===== LANCEMENT AUTO-REMÉDIATION =====
+==============================================
+ RÉTABLISSEMENT DE L'ÉTAT NOMINAL
+ Objectif : 2 serveurs web actifs + HAProxy OK
+==============================================
+
+==== Contrôle de web-01 ====
+État actuel : running
+Attente HTTP pour web-01 (10.10.10.101)...
+web-01 opérationnelle.
+
+==== Contrôle de web-02 ====
+web-02 est absente. Recréation depuis le modèle.
+
+==== Recréation de web-02 depuis le modèle ====
+IP frontale   : 10.10.10.102
+IP applicative: 10.10.20.102
+Formatting '/var/lib/libvirt/images/tp-kvm/local/web-02.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=8589934592 backing_file=/var/lib/libvirt/images/tp-kvm/local/kvm-template.qcow2 backing_fmt=qcow2 lazy_refcounts=off refcount_bits=16
+
+Starting install...
+Creating domain...                                          |    0 B  00:00     
+Domain creation completed.
+Attente HTTP pour web-02 (10.10.10.102)...
+web-02 opérationnelle.
+
+==== Réinscription des backends dans HAProxy ====
+Configuration file is valid
+
+==== État final des VM ====
+ Id   Name           State
+-------------------------------
+ 4    web-01         running
+ 6    web-02         running
+ -    kvm-template   shut off
+
+
+==== Tests directs ====
+web-01
+web-02
+
+==== Test load balancer ====
+Requête 1 -> web-01
+Requête 2 -> web-02
+Requête 3 -> web-01
+Requête 4 -> web-02
+Requête 5 -> web-01
+Requête 6 -> web-02
+
+État nominal rétabli.
+
+===== APRÈS REMÉDIATION =====
+ Id   Name           State
+-------------------------------
+ 4    web-01         running
+ 6    web-02         running
+ -    kvm-template   shut off
+
+
+Test LB après remédiation :
+Requête 1 -> web-01
+Requête 2 -> web-02
+Requête 3 -> web-01
+Requête 4 -> web-02
+Requête 5 -> web-01
+Requête 6 -> web-02

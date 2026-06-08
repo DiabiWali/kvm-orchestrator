@@ -1,0 +1,18 @@
+===== ÉTAT NOMINAL RÉTABLI =====
+Mon Jun  8 11:56:49 UTC 2026
+
+ Id   Name           State
+-------------------------------
+ 6    web-02         running
+ 8    web-01         running
+ -    kvm-template   shut off
+
+
+active
+
+LB nominal 1 -> web-01
+LB nominal 2 -> web-02
+LB nominal 3 -> web-01
+LB nominal 4 -> web-02
+LB nominal 5 -> web-01
+LB nominal 6 -> web-02

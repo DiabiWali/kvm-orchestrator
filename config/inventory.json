@@ -1,0 +1,95 @@
+{
+  "platform": {
+    "status": "nominal",
+    "template_created": true,
+    "expected_web_instances": 2
+  },
+  "vms": {
+    "kvm-template": {
+      "role": "template",
+      "state": "shutoff",
+      "disk": "/var/lib/libvirt/images/tp-kvm/local/kvm-template.qcow2",
+      "networks": [
+        "tp-front"
+      ]
+    },
+    "web-01": {
+      "role": "web",
+      "state": "running",
+      "front_ip": "10.10.10.101",
+      "app_ip": "10.10.20.101",
+      "disk": "/var/lib/libvirt/images/tp-kvm/local/web-01.qcow2",
+      "networks": [
+        "tp-front",
+        "tp-app"
+      ]
+    },
+    "web-02": {
+      "role": "web",
+      "state": "running",
+      "front_ip": "10.10.10.102",
+      "app_ip": "10.10.20.102",
+      "disk": "/var/lib/libvirt/images/tp-kvm/local/web-02.qcow2",
+      "networks": [
+        "tp-front",
+        "tp-app"
+      ]
+    },
+    "db-primary": {
+      "role": "database-primary",
+      "state": "running",
+      "app_ip": "10.10.20.111",
+      "storage_ip": "10.10.30.111",
+      "replication_ip": "10.10.40.111",
+      "root_disk": "/var/lib/libvirt/images/tp-kvm/local/db-primary.qcow2",
+      "data_disk": "/var/lib/libvirt/images/tp-kvm/remote/db-primary-data.qcow2",
+      "networks": [
+        "tp-app",
+        "tp-storage",
+        "tp-replication"
+      ]
+    },
+    "db-replica": {
+      "role": "database-replica",
+      "state": "running",
+      "app_ip": "10.10.20.112",
+      "storage_ip": "10.10.30.112",
+      "replication_ip": "10.10.40.112",
+      "root_disk": "/var/lib/libvirt/images/tp-kvm/local/db-replica.qcow2",
+      "data_disk": "/var/lib/libvirt/images/tp-kvm/remote/db-replica-data.qcow2",
+      "networks": [
+        "tp-app",
+        "tp-storage",
+        "tp-replication"
+      ]
+    }
+  },
+  "load_balancer": {
+    "mode": "haproxy-on-host",
+    "entrypoint": "http://127.0.0.1:8080",
+    "stats": "http://127.0.0.1:8404/haproxy?stats",
+    "algorithm": "roundrobin",
+    "backends": [
+      {
+        "name": "web-01",
+        "ip": "10.10.10.101",
+        "port": 80,
+        "status": "active"
+      },
+      {
+        "name": "web-02",
+        "ip": "10.10.10.102",
+        "port": 80,
+        "status": "active"
+      }
+    ]
+  },
+  "database": {
+    "primary": "db-primary",
+    "replica": "db-replica",
+    "replication_network": "tp-replication",
+    "replication_status": "logical-ready",
+    "primary_replication_ip": "10.10.40.111",
+    "replica_replication_ip": "10.10.40.112"
+  }
+}
